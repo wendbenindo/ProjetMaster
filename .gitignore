@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Cache de collecte Wikipédia (non nécessaire à l'exécution du moteur)
+data/_wiki_cache.json
+
+# Fichiers auxiliaires LaTeX (le .tex et le .pdf sont conservés)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.synctex.gz
+
+# Sujet du professeur (non nécessaire au déploiement)
+IR-Projet de Conception d'un Moteur -2026.pdf
+
+# Fichiers système
+.DS_Store
+Thumbs.db

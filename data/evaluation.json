@@ -1,0 +1,1170 @@
+{
+  "bm25": {
+    "ranking": "bm25",
+    "nb_requetes": 30,
+    "P@5": 0.3267,
+    "P@10": 0.1833,
+    "Recall": 0.8323,
+    "F1": 0.4454,
+    "MAP": 0.6945,
+    "nDCG@10": 0.7879,
+    "temps_moyen_ms": 588.383,
+    "temps_median_ms": 552.84,
+    "detail": [
+      {
+        "query": "mosquée bobo-dioulasso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 425.61,
+        "top_titles": [
+          "Mosquée de Dioulasso-bâ",
+          "Bobo-Dioulasso",
+          "Architecture soudanaise",
+          "Tourisme au Burkina Faso",
+          "Maison de la culture de Bobo-Dioulasso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "festival cinéma ouagadougou",
+        "p_at_5": 0.6,
+        "p_at_10": 0.4,
+        "recall": 0.8,
+        "f1": 0.686,
+        "ap": 0.534,
+        "ndcg_at_10": 0.729,
+        "time_ms": 704.52,
+        "top_titles": [
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou",
+          "Festival de cinéma africain de Ouagadougou 1969",
+          "Festival de cinéma africain de Ouagadougou 1970",
+          "Festival panafricain du cinéma de Ouagadougou 1979",
+          "Festival panafricain du cinéma de Ouagadougou 1973"
+        ],
+        "relevant_found": 4,
+        "relevant_total": 5
+      },
+      {
+        "query": "FESPACO",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.5,
+        "ndcg_at_10": 0.671,
+        "time_ms": 280.42,
+        "top_titles": [
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 1987",
+          "Festival panafricain du cinéma de Ouagadougou 1979",
+          "Festival panafricain du cinéma de Ouagadougou 1973",
+          "Festival panafricain du cinéma de Ouagadougou 1976"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "parc national faune Burkina Faso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.2,
+        "recall": 0.5,
+        "f1": 0.286,
+        "ap": 0.3,
+        "ndcg_at_10": 0.503,
+        "time_ms": 1363.79,
+        "top_titles": [
+          "Réserve totale de faune d'Arly",
+          "Parc national Kaboré-Tambi",
+          "Parc national de la Pendjari",
+          "Parc urbain Bangr Weogo",
+          "Arly-Singou"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 4
+      },
+      {
+        "query": "patrimoine UNESCO Sénégal Gorée",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 0.75,
+        "f1": 0.667,
+        "ap": 0.688,
+        "ndcg_at_10": 0.805,
+        "time_ms": 781.83,
+        "top_titles": [
+          "Musée historique du Sénégal à Gorée",
+          "Île de Gorée",
+          "Traversée Dakar-Gorée",
+          "Maison des Esclaves",
+          "Abdoulaye Camara (chercheur)"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 4
+      },
+      {
+        "query": "Tombouctou patrimoine Mali",
+        "p_at_5": 0.4,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 0.6,
+        "ndcg_at_10": 0.807,
+        "time_ms": 548.78,
+        "top_titles": [
+          "Mausolées de Tombouctou",
+          "Mosquée Djingareyber",
+          "Biennale artistique et culturelle du Mali 2025",
+          "Tombouctou",
+          "Architecture soudanaise"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "musée culture Ouagadougou",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.556,
+        "ndcg_at_10": 0.704,
+        "time_ms": 705.97,
+        "top_titles": [
+          "Musée de la Musique (Ouagadougou)",
+          "Musée des Armées du Burkina Faso",
+          "Musée national du Burkina Faso",
+          "Musée de Manéga",
+          "Musée de Kaya"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "site archéologique falaise Bandiagara Djenné",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 490.24,
+        "top_titles": [
+          "Falaise de Bandiagara",
+          "Villes anciennes de Djenné",
+          "Djenné-Djeno",
+          "Djenné",
+          "Sévaré"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "palais royal tradition Burkina",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.333,
+        "f1": 0.25,
+        "ap": 0.333,
+        "ndcg_at_10": 0.469,
+        "time_ms": 564.83,
+        "top_titles": [
+          "Ancien palais royal de Larlé",
+          "Musée historique d'Abomey",
+          "Abomey",
+          "Architecture soudanaise",
+          "Baobab sacré de Toumousseni"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 3
+      },
+      {
+        "query": "festival musique Burkina Faso",
+        "p_at_5": 0.4,
+        "p_at_10": 0.3,
+        "recall": 0.75,
+        "f1": 0.522,
+        "ap": 0.492,
+        "ndcg_at_10": 0.698,
+        "time_ms": 768.67,
+        "top_titles": [
+          "Festival de Musique Afrobeat International",
+          "Festival international de la musique pour l'environnement",
+          "Festival de la musique live de Gounghin",
+          "Festival de musique, de danse et des arts du Boulgou",
+          "Festival la voix de la kora"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 4
+      },
+      {
+        "query": "Djenné mosquée Mali",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 0.806,
+        "ndcg_at_10": 0.906,
+        "time_ms": 364.75,
+        "top_titles": [
+          "Grande mosquée de Djenné",
+          "Architecture soudanaise",
+          "Villes anciennes de Djenné",
+          "Djenné",
+          "Mosquée d'Agadez"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "cathédrale Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 349.97,
+        "top_titles": [
+          "Cathédrale de l'Immaculée-Conception de Ouagadougou",
+          "Cathédrale du Souvenir africain de Dakar",
+          "Cathédrale du Sacré-Cœur de Grand-Bassam",
+          "Kaya (Burkina Faso)",
+          "Aného"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "parc national W Niger",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.5,
+        "f1": 0.286,
+        "ap": 0.5,
+        "ndcg_at_10": 0.613,
+        "time_ms": 510.09,
+        "top_titles": [
+          "Parc national du W du Niger",
+          "Complexe W-Arly-Pendjari",
+          "Réserve totale de faune d'Arly",
+          "Parc national du W du Bénin",
+          "Parc national de la Pendjari"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 2
+      },
+      {
+        "query": "festival théâtre marionnettes Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 427.12,
+        "top_titles": [
+          "Festival international de théâtre et de marionnettes de Ouagadougou",
+          "Boromo",
+          "Festival des masques et marionnettes de Markala",
+          "Sylvestre Amoussou",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2009"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "Saint-Louis Sénégal patrimoine",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 810.41,
+        "top_titles": [
+          "Île de Saint-Louis",
+          "Saint-Louis (Sénégal)",
+          "Tourisme au Sénégal",
+          "Anne Pépin",
+          "Abdel Aziz Boye"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "artisanat culture tradition Afrique Ouest",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.389,
+        "ndcg_at_10": 0.531,
+        "time_ms": 702.83,
+        "top_titles": [
+          "Biennale artistique et culturelle du Mali 2025",
+          "Culture du Burkina Faso",
+          "Salon international de l'artisanat de Ouagadougou",
+          "Salon international du tourisme et de l’hôtellerie de Ouagadougou (SITHO)",
+          "Ministère de l'Artisanat, de la Culture, de l'Industrie hôtelière et du Tourisme"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "SIAO salon artisanat Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.5,
+        "ndcg_at_10": 0.631,
+        "time_ms": 428.63,
+        "top_titles": [
+          "Salon international de l'artisanat de Ouagadougou",
+          "SIAO",
+          "Salon international du tourisme et de l’hôtellerie de Ouagadougou (SITHO)",
+          "Culture du Burkina Faso",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2015"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "baobab sacré Burkina Faso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 490.07,
+        "top_titles": [
+          "Baobab sacré de Toumousseni",
+          "Dani Kouyaté",
+          "Boulgou (colline)",
+          "Sissamba (Lâ-Todin)",
+          "Parc national des Deux Balés"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "mémorial monument héros Burkina",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 0.917,
+        "ndcg_at_10": 0.967,
+        "time_ms": 590.8,
+        "top_titles": [
+          "Monument aux Héros nationaux",
+          "Monument des Martyrs",
+          "Ouaga 2000",
+          "Mémorial Thomas-Sankara",
+          "Monument aux morts Demba et Dupont"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "tourisme nature Bénin parc Pendjari",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.5,
+        "ndcg_at_10": 0.631,
+        "time_ms": 539.14,
+        "top_titles": [
+          "Complexe W-Arly-Pendjari",
+          "Parc national de la Pendjari",
+          "Parc national du W du Bénin",
+          "Tourisme au Bénin",
+          "Parc national du W du Niger"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "masques traditions culturelles",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.5,
+        "f1": 0.286,
+        "ap": 0.25,
+        "ndcg_at_10": 0.387,
+        "time_ms": 231.83,
+        "top_titles": [
+          "Festival de musique, de danse et des arts du Boulgou",
+          "Festival des masques et marionnettes de Markala",
+          "Musée de Manéga",
+          "Musée communal Sogossira Sanon",
+          "KAFOSI"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 2
+      },
+      {
+        "query": "Laongo sculpture granite",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 39.51,
+        "top_titles": [
+          "Laongo-Yanga",
+          "Ali Nikiéma",
+          "Monument aux Héros nationaux",
+          "Biennale internationale de sculpture de Ouagadougou",
+          "Tourisme au Burkina Faso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "lac rose Sénégal tourisme",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 691.08,
+        "top_titles": [
+          "Lac Rose",
+          "Tourisme au Sénégal",
+          "Cathédrale du Souvenir africain de Dakar",
+          "Tapoa-Djerma",
+          "Tourisme au Burkina Faso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "île Gorée esclavage Sénégal",
+        "p_at_5": 0.2,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.308,
+        "ap": 0.429,
+        "ndcg_at_10": 0.626,
+        "time_ms": 585.42,
+        "top_titles": [
+          "Musée historique du Sénégal à Gorée",
+          "Boubacar Joseph Ndiaye",
+          "Retour à Gorée",
+          "Anna Colas Pépin",
+          "Musée de la Mer (Gorée)"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "festival jazz musique Ouaga",
+        "p_at_5": 0.2,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.667,
+        "ndcg_at_10": 0.832,
+        "time_ms": 547.57,
+        "top_titles": [
+          "Jazz à Ouaga",
+          "Retour à Gorée",
+          "Les 12 personnalités culturelles de l'année",
+          "Alain Gomis",
+          "Centre culturel Blaise Senghor"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "Aires protégées Burkina Faso nature",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.667,
+        "ndcg_at_10": 0.765,
+        "time_ms": 921.88,
+        "top_titles": [
+          "Réserve totale de faune d'Arly",
+          "Aires protégées du Burkina Faso",
+          "Arly-Singou",
+          "Parc national de la Pendjari",
+          "Parc animalier de Ziniaré"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "musée ethnographie Bobo-Dioulasso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 573.26,
+        "top_titles": [
+          "Musée communal Sogossira Sanon",
+          "Collections africaines dans les musées français",
+          "Musée de Kaya",
+          "Bobo-Dioulasso",
+          "Tourisme au Burkina Faso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "patrimoine culturel immatériel tradition",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.5,
+        "f1": 0.444,
+        "ap": 0.208,
+        "ndcg_at_10": 0.363,
+        "time_ms": 1181.11,
+        "top_titles": [
+          "Festival Wed-bindé",
+          "Sharo",
+          "Espace culturel du yaaral et du degal",
+          "Bolon",
+          "Kulintang"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 4
+      },
+      {
+        "query": "ruines Loropéni patrimoine",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 474.46,
+        "top_titles": [
+          "Ruines de Loropéni",
+          "Loropéni",
+          "Tannounyan",
+          "Ancien palais royal de Larlé",
+          "Tata (fortification)"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "Abomey musée Bénin patrimoine",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 556.9,
+        "top_titles": [
+          "Musée historique d'Abomey",
+          "Abomey",
+          "Tourisme au Bénin",
+          "Musée International Avimadjessi d'Ahozon",
+          "Abdoulaye Camara (chercheur)"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      }
+    ]
+  },
+  "tfidf": {
+    "ranking": "tfidf",
+    "nb_requetes": 30,
+    "P@5": 0.3,
+    "P@10": 0.1767,
+    "Recall": 0.8234,
+    "F1": 0.4167,
+    "MAP": 0.635,
+    "nDCG@10": 0.7307,
+    "temps_moyen_ms": 706.2857,
+    "temps_median_ms": 633.44,
+    "detail": [
+      {
+        "query": "mosquée bobo-dioulasso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.5,
+        "ndcg_at_10": 0.631,
+        "time_ms": 199.72,
+        "top_titles": [
+          "Bobo-Dioulasso",
+          "Mosquée de Dioulasso-bâ",
+          "Architecture soudanaise",
+          "Maison de la culture de Bobo-Dioulasso",
+          "Grande mosquée de Djenné"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "festival cinéma ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.2,
+        "f1": 0.2,
+        "ap": 0.2,
+        "ndcg_at_10": 0.339,
+        "time_ms": 449.73,
+        "top_titles": [
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou",
+          "Festival de cinéma africain de Ouagadougou 1969",
+          "Festival de cinéma africain de Ouagadougou 1970",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2019",
+          "Cinéma burkinabè"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 5
+      },
+      {
+        "query": "FESPACO",
+        "p_at_5": 0.2,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.308,
+        "ap": 0.407,
+        "ndcg_at_10": 0.611,
+        "time_ms": 272.11,
+        "top_titles": [
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 1987",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 1993",
+          "Festival panafricain du cinéma de Ouagadougou 1985",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 1995"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "parc national faune Burkina Faso",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.5,
+        "f1": 0.444,
+        "ap": 0.25,
+        "ndcg_at_10": 0.414,
+        "time_ms": 754.57,
+        "top_titles": [
+          "Parc national de la Pendjari",
+          "Réserve totale de faune d'Arly",
+          "Parc national du W du Bénin",
+          "Aires protégées du Burkina Faso",
+          "Parc national du W du Niger"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 4
+      },
+      {
+        "query": "patrimoine UNESCO Sénégal Gorée",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 0.75,
+        "f1": 0.667,
+        "ap": 0.75,
+        "ndcg_at_10": 0.832,
+        "time_ms": 575.35,
+        "top_titles": [
+          "Île de Gorée",
+          "Musée historique du Sénégal à Gorée",
+          "Maison des Esclaves",
+          "Abdoulaye Camara (chercheur)",
+          "Saint-Louis (Sénégal)"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 4
+      },
+      {
+        "query": "Tombouctou patrimoine Mali",
+        "p_at_5": 0.4,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 0.778,
+        "ndcg_at_10": 0.907,
+        "time_ms": 505.1,
+        "top_titles": [
+          "Tombouctou",
+          "Mausolées de Tombouctou",
+          "Mosquée Djingareyber",
+          "Biennale artistique et culturelle du Mali 2025",
+          "Villes anciennes de Djenné"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "musée culture Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.308,
+        "ap": 0.241,
+        "ndcg_at_10": 0.437,
+        "time_ms": 669.34,
+        "top_titles": [
+          "Musée de Manéga",
+          "Musée national du Burkina Faso",
+          "Musée de Kaya",
+          "Musée des Armées du Burkina Faso",
+          "Collections africaines dans les musées français"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "site archéologique falaise Bandiagara Djenné",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 0.917,
+        "ndcg_at_10": 0.967,
+        "time_ms": 463.35,
+        "top_titles": [
+          "Falaise de Bandiagara",
+          "Villes anciennes de Djenné",
+          "Djenné",
+          "Djenné-Djeno",
+          "Grande mosquée de Djenné"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "palais royal tradition Burkina",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.333,
+        "f1": 0.25,
+        "ap": 0.167,
+        "ndcg_at_10": 0.296,
+        "time_ms": 749.54,
+        "top_titles": [
+          "Musée historique d'Abomey",
+          "Ancien palais royal de Larlé",
+          "Abomey",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2015",
+          "Palais de Kosyam"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 3
+      },
+      {
+        "query": "festival musique Burkina Faso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.3,
+        "recall": 0.75,
+        "f1": 0.316,
+        "ap": 0.417,
+        "ndcg_at_10": 0.647,
+        "time_ms": 837.29,
+        "top_titles": [
+          "Festival de Musique Afrobeat International",
+          "Rencontres cinématographiques de Sya",
+          "Les 12 personnalités culturelles de l'année",
+          "Festival de musique, de danse et des arts du Boulgou",
+          "Festival Wed-bindé"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 4
+      },
+      {
+        "query": "Djenné mosquée Mali",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 471.7,
+        "top_titles": [
+          "Grande mosquée de Djenné",
+          "Djenné",
+          "Villes anciennes de Djenné",
+          "Architecture soudanaise",
+          "Mosquée de Kaouara"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "cathédrale Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.5,
+        "ndcg_at_10": 0.631,
+        "time_ms": 460.22,
+        "top_titles": [
+          "Cathédrale du Souvenir africain de Dakar",
+          "Cathédrale de l'Immaculée-Conception de Ouagadougou",
+          "Kaya (Burkina Faso)",
+          "Cathédrale du Sacré-Cœur de Grand-Bassam",
+          "Festival de cinéma africain de Ouagadougou 1969"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "parc national W Niger",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.5,
+        "f1": 0.286,
+        "ap": 0.25,
+        "ndcg_at_10": 0.387,
+        "time_ms": 725.32,
+        "top_titles": [
+          "Parc national du W du Bénin",
+          "Parc national du W du Niger",
+          "Parc national de la Pendjari",
+          "Réserve totale de faune d'Arly",
+          "Parc national du Niokolo-Koba"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 2
+      },
+      {
+        "query": "festival théâtre marionnettes Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 532.59,
+        "top_titles": [
+          "Festival international de théâtre et de marionnettes de Ouagadougou",
+          "Festival des masques et marionnettes de Markala",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2009",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2005",
+          "Culture du Burkina Faso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "Saint-Louis Sénégal patrimoine",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 762.68,
+        "top_titles": [
+          "Saint-Louis (Sénégal)",
+          "Île de Saint-Louis",
+          "Tourisme au Sénégal",
+          "Île de Gorée",
+          "Blaise Diagne"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "artisanat culture tradition Afrique Ouest",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.667,
+        "ndcg_at_10": 0.765,
+        "time_ms": 992.28,
+        "top_titles": [
+          "Culture du Burkina Faso",
+          "Salon international de l'artisanat de Ouagadougou",
+          "Ministère de l'Artisanat, de la Culture, de l'Industrie hôtelière et du Tourisme",
+          "Agadez",
+          "Abdoulaye Sadji"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "SIAO salon artisanat Ouagadougou",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.25,
+        "ndcg_at_10": 0.431,
+        "time_ms": 2284.1,
+        "top_titles": [
+          "Salon international de l'artisanat de Ouagadougou",
+          "Culture du Burkina Faso",
+          "Salon international du tourisme et de l’hôtellerie de Ouagadougou (SITHO)",
+          "SIAO",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2015"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "baobab sacré Burkina Faso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 1963.88,
+        "top_titles": [
+          "Baobab sacré de Toumousseni",
+          "Dani Kouyaté",
+          "Culture du Burkina Faso",
+          "Aires protégées du Burkina Faso",
+          "Festival panafricain du cinéma et de la télévision de Ouagadougou 2015"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "mémorial monument héros Burkina",
+        "p_at_5": 0.6,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.75,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 1170.58,
+        "top_titles": [
+          "Monument aux Héros nationaux",
+          "Monument des Martyrs",
+          "Mémorial Thomas-Sankara",
+          "Ouaga 2000",
+          "Monument aux morts Demba et Dupont"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "tourisme nature Bénin parc Pendjari",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 1004.03,
+        "top_titles": [
+          "Parc national de la Pendjari",
+          "Parc national du W du Bénin",
+          "Tourisme au Bénin",
+          "Complexe W-Arly-Pendjari",
+          "Combat de Gorom-Gorom"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "masques traditions culturelles",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 0.5,
+        "f1": 0.286,
+        "ap": 0.25,
+        "ndcg_at_10": 0.387,
+        "time_ms": 393.19,
+        "top_titles": [
+          "Festival de musique, de danse et des arts du Boulgou",
+          "Festival des masques et marionnettes de Markala",
+          "Musée de Manéga",
+          "Aného",
+          "Musée communal Sogossira Sanon"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 2
+      },
+      {
+        "query": "Laongo sculpture granite",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 63.36,
+        "top_titles": [
+          "Laongo-Yanga",
+          "Ali Nikiéma",
+          "Monument aux Héros nationaux",
+          "Biennale internationale de sculpture de Ouagadougou",
+          "Monument de la Renaissance africaine"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "lac rose Sénégal tourisme",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 854.5,
+        "top_titles": [
+          "Lac Rose",
+          "Tourisme au Sénégal",
+          "Tourisme au Bénin",
+          "Cathédrale du Souvenir africain de Dakar",
+          "Maison des Esclaves"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "île Gorée esclavage Sénégal",
+        "p_at_5": 0.4,
+        "p_at_10": 0.3,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 0.643,
+        "ndcg_at_10": 0.828,
+        "time_ms": 462.52,
+        "top_titles": [
+          "Musée historique du Sénégal à Gorée",
+          "Boubacar Joseph Ndiaye",
+          "Musée de la Mer (Gorée)",
+          "Île de Gorée",
+          "Anna Colas Pépin"
+        ],
+        "relevant_found": 3,
+        "relevant_total": 3
+      },
+      {
+        "query": "festival jazz musique Ouaga",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 0.75,
+        "ndcg_at_10": 0.877,
+        "time_ms": 499.08,
+        "top_titles": [
+          "Jazz à Ouaga",
+          "Les 12 personnalités culturelles de l'année",
+          "Retour à Gorée",
+          "Festival de Musique Afrobeat International",
+          "Saint-Louis (Sénégal)"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "Aires protégées Burkina Faso nature",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 0.667,
+        "f1": 0.5,
+        "ap": 0.667,
+        "ndcg_at_10": 0.765,
+        "time_ms": 688.44,
+        "top_titles": [
+          "Aires protégées du Burkina Faso",
+          "Réserve totale de faune d'Arly",
+          "Parc national de la Pendjari",
+          "Parc national du W du Bénin",
+          "Arly-Singou"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 3
+      },
+      {
+        "query": "musée ethnographie Bobo-Dioulasso",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 0.333,
+        "ndcg_at_10": 0.5,
+        "time_ms": 352.27,
+        "top_titles": [
+          "Collections africaines dans les musées français",
+          "Bobo-Dioulasso",
+          "Musée communal Sogossira Sanon",
+          "Musée de Kaya",
+          "Maison de la culture de Bobo-Dioulasso"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      },
+      {
+        "query": "patrimoine culturel immatériel tradition",
+        "p_at_5": 0.0,
+        "p_at_10": 0.2,
+        "recall": 0.5,
+        "f1": 0.0,
+        "ap": 0.113,
+        "ndcg_at_10": 0.269,
+        "time_ms": 639.46,
+        "top_titles": [
+          "Sharo",
+          "Bogolan",
+          "Batammariba",
+          "Festival Wed-bindé",
+          "Balafon des communautés sénoufos"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 4
+      },
+      {
+        "query": "ruines Loropéni patrimoine",
+        "p_at_5": 0.4,
+        "p_at_10": 0.2,
+        "recall": 1.0,
+        "f1": 0.571,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 627.43,
+        "top_titles": [
+          "Loropéni",
+          "Ruines de Loropéni",
+          "Tannounyan",
+          "Les 12 personnalités culturelles de l'année",
+          "Ancien palais royal de Larlé"
+        ],
+        "relevant_found": 2,
+        "relevant_total": 2
+      },
+      {
+        "query": "Abomey musée Bénin patrimoine",
+        "p_at_5": 0.2,
+        "p_at_10": 0.1,
+        "recall": 1.0,
+        "f1": 0.333,
+        "ap": 1.0,
+        "ndcg_at_10": 1.0,
+        "time_ms": 764.84,
+        "top_titles": [
+          "Musée historique d'Abomey",
+          "Abomey",
+          "Tourisme au Bénin",
+          "Collections africaines dans les musées français",
+          "Musée International Avimadjessi d'Ahozon"
+        ],
+        "relevant_found": 1,
+        "relevant_total": 1
+      }
+    ]
+  }
+}

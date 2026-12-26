@@ -1,0 +1,26 @@
+{
+  "nb_documents": 300,
+  "total_mots": 204408,
+  "par_pays": {
+    "Burkina Faso": 180,
+    "Mali": 29,
+    "Sénégal": 52,
+    "Niger": 7,
+    "Bénin": 11,
+    "Guinée": 4,
+    "Côte d'Ivoire": 9,
+    "Ghana": 2,
+    "Afrique de l'Ouest": 2,
+    "Togo": 3,
+    "Cap-Vert": 1
+  },
+  "par_type": {
+    "Parc & nature": 54,
+    "Monument & site historique": 47,
+    "Festival & événement": 77,
+    "Musée & culture": 46,
+    "Patrimoine culturel": 75,
+    "Ville & quartier historique": 1
+  },
+  "pages_cache": 854
+}

@@ -1,0 +1,713 @@
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,left=2.2cm,right=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{vert}{HTML}{14493A}
+\definecolor{vertclair}{HTML}{EAF2ED}
+\definecolor{gris}{HTML}{4A5A53}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vert,
+  citecolor=vert,
+  urlcolor=vert,
+  pdftitle={CultureTourisme IR -- Rapport de projet},
+  pdfauthor={Master SIR M1S1 -- UJKZ}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gris}{CultureTourisme IR -- Projet de Recherche d'Information}}
+\fancyhead[R]{\small\textcolor{gris}{Master SIR M1S1 -- UJKZ}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\sloppy
+
+\title{\textbf{Conception et réalisation d'un moteur de recherche d'information}\\
+       \large CultureTourisme IR : sites touristiques et patrimoine culturel\\
+       du Burkina Faso et d'Afrique de l'Ouest}
+\author{Master SIR, M1S1 -- Université Joseph Ki-Zerbo (UJKZ)\\
+        Cours de Recherche d'Information (IR)\\
+        Enseignant : Dr Kiswendsida Kisito Kaboré}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce rapport présente la conception, la réalisation et l'évaluation de \textbf{CultureTourisme IR},
+un moteur de recherche d'information vertical dédié aux sites touristiques et au patrimoine culturel
+du Burkina Faso et d'Afrique de l'Ouest. Le système repose sur un corpus francophone de 300 documents
+issus de Wikipédia (environ 204\,000 mots), un prétraitement linguistique adapté au français,
+un \textbf{index inversé construit maison} et un classement par \textbf{BM25}, comparé à une
+baseline TF-IDF. Une interface web Streamlit offre la recherche en temps quasi réel, des filtres
+géographiques et typologiques, des extraits surlignés et la lecture intégrale des documents.
+L'évaluation sur 30 requêtes et des jugements de pertinence manuels donne, pour BM25, une
+MAP de $0{,}6945$ et un nDCG@10 de $0{,}7879$, contre respectivement $0{,}6350$ et $0{,}7307$
+pour TF-IDF, confirmant la pertinence du modèle retenu.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Problématique et objectifs}
+% =====================================================================
+
+\subsection{Contexte}
+Dans le cadre du cours de Recherche d'Information (IR) du Master SIR (M1S1) de l'UJKZ,
+l'énoncé demande de \emph{« Concevoir et réaliser un Moteur de Recherche d'Information de votre choix »}
+[14]. Deux livrables sont attendus : (1) un rapport traitant du problème, de l'état de l'art,
+de l'étude conceptuelle, de la réalisation, des technologies utilisées et de l'évaluation
+(collection, méthodologie, résultats) ; (2) l'adresse URL d'un moteur de recherche fonctionnel,
+à remettre par courriel à \texttt{kisito@ujkz.bf}.
+
+Le sujet laisse le domaine libre. L'énoncé rappelle qu'un moteur de recherche est un système
+permettant à un utilisateur de soumettre une question ou des mots-clés et d'obtenir, à partir
+d'une collection documentaire, une liste de documents classés du plus pertinent au moins pertinent,
+généralement accompagnés d'un titre et d'un court extrait, avec possibilité de consulter le document
+[2, 4].
+
+\subsection{Problème posé}
+Concevoir un moteur de recherche soulève quatre questions concrètes :
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Quelle collection ?} Constituer un corpus réel, cohérent thématiquement et
+        suffisamment riche pour que la recherche soit significative, sans dépendre d'une infrastructure
+        de crawl lourde.
+  \item \textbf{Comment représenter les documents ?} Transformer du texte brut en une structure
+        indexable, en tenant compte des particularités du français (accents, mots vides, flexions).
+  \item \textbf{Comment classer les résultats ?} Estimer la pertinence d'un document vis-à-vis
+        d'une requête et produire un ordre défendable, mesurable et reproductible.
+  \item \textbf{Comment démontrer la qualité ?} Évaluer le système avec un protocole quantitatif
+        (précision, rappel, MAP, nDCG) et le comparer à une méthode de référence.
+\end{enumerate}
+
+\subsection{Objectifs et choix retenus}
+L'objectif est de livrer un moteur \textbf{complet, fonctionnel et évaluable}, dont chaque brique
+est explicitée et maîtrisée :
+\begin{itemize}
+  \item \textbf{Domaine} : un moteur vertical \emph{Culture \& Tourisme} centré sur les sites
+        touristiques et le patrimoine culturel du \textbf{Burkina Faso et de l'Afrique de l'Ouest}.
+        Ce choix s'inscrit dans la lignée des moteurs spécialisés présentés dans la bibliographie
+        du sujet, notamment le moteur dédié au bassin du Congo [3], et offre un
+        ancrage local valorisable en soutenance.
+  \item \textbf{Corpus} : pages francophones de Wikipédia collectées via l'API MediaWiki,
+        enrichies de métadonnées (pays, type de site, URL source).
+  \item \textbf{Approche technique} : index inversé implémenté de zéro, modèle probabiliste
+        BM25 comme rang principal, TF-IDF comme baseline, interface web Streamlit.
+  \item \textbf{Évaluation} : 30 requêtes thématiques avec jugements de pertinence, métriques
+        classiques de l'IR, comparaison BM25 / TF-IDF.
+\end{itemize}
+
+\emph{Remarque sur l'énoncé.} Le PDF du sujet porte la mention « Décembre 2026 », mais indique
+une date de remise au 31 décembre 2025 et une soutenance le « lundi 04/01/2026 » (qui est un
+dimanche). Une confirmation de l'échéance auprès de l'enseignant est donc nécessaire ; dans ce
+travail, la date de référence retenue est le \textbf{31 décembre 2026}.
+
+% =====================================================================
+\section{État de l'art}
+% =====================================================================
+
+\subsection{Architecture générale d'un moteur de recherche}
+Un moteur de recherche d'information classique articule six étapes [2, 4, 6] :
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Collecte / crawling} : acquisition des documents depuis une source (web, encyclopédie,
+        base documentaire), éventuellement orientée par un thème [8, 9].
+  \item \textbf{Prétraitement} : normalisation, tokenisation, suppression des mots vides, réduction
+        morphologique (stemming ou lemmatisation).
+  \item \textbf{Indexation} : construction d'une structure permettant d'accéder directement aux
+        documents contenant un terme, le plus souvent un \emph{index inversé} [11].
+  \item \textbf{Traitement de la requête} : application du même prétraitement, interprétation
+        d'éventuels opérateurs booléens ou d'expressions exactes.
+  \item \textbf{Récupération et classement (\emph{ranking})} : calcul d'un score de pertinence
+        puis tri décroissant des documents.
+  \item \textbf{Interface et évaluation} : présentation des résultats et mesure quantitative de la
+        qualité du classement.
+\end{enumerate}
+
+\subsection{Modèles de classement}
+Trois familles de modèles dominent l'IR textuelle [10, 11] :
+\begin{description}
+  \item[Modèle booléen.] Un document est pertinent ou non selon la satisfaction d'une expression
+        logique. Simple et exact, il ne fournit pas de gradation de pertinence.
+  \item[Modèle vectoriel (TF-IDF).] Documents et requêtes sont représentés comme des vecteurs de
+        poids $\mathrm{tf}(t,d)\times \mathrm{idf}(t)$, avec
+        $\mathrm{idf}(t)=\log\frac{N}{\mathrm{df}(t)}$. La similarité est typiquement le cosinus
+        des vecteurs. Les termes rares sont favorisés, mais la longueur des documents et la
+        saturation de la fréquence sont traitées de façon approximative.
+  \item[Modèles probabilistes et BM25.] OKAPI BM25 [12] modélise la probabilité
+        qu'un document soit pertinent en fonction de la rareté du terme, de sa fréquence saturée
+        et de la normalisation par la longueur du document :
+        \begin{equation}
+          \mathrm{score}(d,q)=\sum_{t\in q} \mathrm{idf}(t)\,
+          \frac{\mathrm{tf}(t,d)\,(k_1+1)}
+               {\mathrm{tf}(t,d)+k_1\left(1-b+b\,\frac{|d|}{\mathrm{avgdl}}\right)},
+          \label{eq:bm25}
+        \end{equation}
+        avec $k_1=1{,}5$ (saturation de la fréquence) et $b=0{,}75$ (normalisation de longueur).
+        BM25 est réputé robuste sur des collections de taille petite à moyenne et constitue un
+        excellent compromis entre qualité et simplicité.
+\end{description}
+
+\subsection{Prétraitement et index inversé}
+Le prétraitement vise à réduire l'écart entre les mots de la requête et ceux du corpus : mise en
+minuscules, suppression des accents et de la ponctuation, élimination des mots vides (\emph{le, de,
+et, est, dans…}) et stemming pour ramener \emph{sites} et \emph{site}, ou \emph{touristiques} et
+\emph{touristique}, à un même radical [7]. L'index inversé associe à chaque terme
+la liste (\emph{posting list}) des identifiants de documents où il apparaît, parfois avec les
+positions des occurrences ; cette structure évite de parcourir linéairement toute la collection à
+chaque requête [11].
+
+\subsection{Moteurs verticaux et spécialisation}
+Un moteur \emph{vertical} se limite à un domaine ou à une communauté déterminée, ce qui permet
+d'enrichir l'index par des métadonnées et d'améliorer la pertinence sur ce périmètre. La
+bibliographie fournie par l'énoncé illustre cette approche avec le moteur dédié à l'environnement
+du bassin du Congo [3], tout en soulignant l'importance du crawling orienté
+[8, 9] et de l'optimisation de la précision et du temps de réponse
+[5, 7]. Les grands moteurs généralistes, tels que Google, combinent
+indexation à grande échelle, analyse de liens et classement probabiliste [6].
+
+\subsection{Évaluation de la pertinence}
+La qualité d'un moteur se mesure sur un jeu de requêtes accompagné de jugements de pertinence
+(\emph{qrels}, documents pertinents connus pour chaque requête) [11, 13].
+Les métriques principales sont :
+la précision à $k$ ($P@k$), le rappel ($R$), le $F_1$, la \emph{Mean Average Precision} (MAP)
+qui tient compte de l'ordre des résultats pertinents, et le \emph{nDCG@10} qui pondère la position
+des documents par un gain actualisé. Le temps de réponse complète l'analyse performance.
+
+\subsection{Positionnement de CultureTourisme IR}
+Notre système se distingue par une maîtrise intégrale de la chaîne IR : collecte réelle,
+prétraitement français, index inversé écrit sans bibliothèque d'indexation externe, BM25 et
+baseline TF-IDF, interface web et protocole d'évaluation reproductible. Il s'agit d'un moteur
+de recherche documentaire (liste classée de documents), et non d'un système de questions-réponses
+génératif : les mots interrogatifs sont traités comme mots vides et la requête est ramenée à ses
+mots-clés.
+
+% =====================================================================
+\section{Étude conceptuelle}
+% =====================================================================
+
+\subsection{Périmètre fonctionnel}
+Le moteur s'adresse à un utilisateur cherchant des informations sur un site touristique, un
+monument, un festival, un musée ou un site naturel d'Afrique de l'Ouest, avec un intérêt
+particulier pour le Burkina Faso. Les cas d'usage couverts sont :
+\begin{itemize}
+  \item recherche par mots-clés libres ou par phrase naturelle (ex. \emph{« quelles sont les sites
+        touristiques au Burkina Faso ? »}, \emph{« mosquée bobo-dioulasso »}) ;
+  \item recherche par expressions exactes (\texttt{"grande mosquée"}), conjonction
+        (\texttt{festival AND cinéma}) ou exclusion (\texttt{parc national -Burkina}) ;
+  \item filtrage par pays / zone et par type de site, choix du modèle (BM25 ou TF-IDF),
+        réglage du nombre de résultats ;
+  \item affichage des résultats classés avec titre, métadonnées, score et extrait surligné ;
+  \item lecture du texte intégral du document à l'intérieur de l'application, avec lien vers
+        la source Wikipédia ;
+  \item consultation des métriques d'évaluation et des statistiques du corpus.
+\end{itemize}
+
+\subsection{Modèle de données}
+Chaque document du corpus est un objet JSON comportant six champs :
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}p{9.2cm}}
+\toprule
+\textbf{Champ} & \textbf{Rôle et exemple} \\
+\midrule
+\texttt{id} & Identifiant stable, ex. \texttt{d0007} \\
+\texttt{title} & Titre de la page, ex. \emph{Mosquée de Dioulasso-bâ} \\
+\texttt{text} & Texte intégral nettoyé de l'article (moyenne $\approx 681$ mots) \\
+\texttt{url} & Lien vers la page Wikipédia FR d'origine \\
+\texttt{country} & Pays ou zone : Burkina Faso, Sénégal, Mali, Bénin… \\
+\texttt{type} & Catégorie thématique : Parc \& nature, Monument, Festival, Musée, Patrimoine \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Architecture fonctionnelle}
+La chaîne de traitement est linéaire et sépare strictement l'indexation (hors ligne) de la
+recherche (en ligne) :
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ccccc}
+\fbox{\parbox{2.5cm}{\centering\textbf{Collecte}\\API MediaWiki}}
+& $\longrightarrow$ &
+\fbox{\parbox{2.6cm}{\centering\textbf{Prétraitement}\\FR + stemming}}
+& $\longrightarrow$ &
+\fbox{\parbox{2.8cm}{\centering\textbf{Index inversé}\\postings + stats}}
+\\[0.9em]
+\multicolumn{5}{c}{\emph{Index sérialisé dans \texttt{data/index.pkl}, chargé au démarrage}}
+\\[0.9em]
+\fbox{\parbox{2.5cm}{\centering\textbf{Requête}\\tokens + opérateurs}}
+& $\longrightarrow$ &
+\fbox{\parbox{2.6cm}{\centering\textbf{Ranking}\\BM25 / TF-IDF}}
+& $\longrightarrow$ &
+\fbox{\parbox{2.8cm}{\centering\textbf{Interface}\\Streamlit}}
+\end{tabular}
+\end{center}
+
+\subsection{Choix de conception justifiés}
+\begin{description}
+  \item[Corpus Wikipédia FR.] Source ouverte, structurée, fiable, dotée d'une API documentée et
+        disponible hors ligne via un cache local ; elle garantit la reproductibilité de la collecte.
+  \item[Index inversé maison.] L'implémentation directe (sans Whoosh ni Elasticsearch) rend
+        visible la mécanique de l'IR et permet un contrôle complet du poids du titre, des
+        positions et du score ; la construction ne prend que $1{,}3$~s pour 300 documents.
+  \item[BM25 comme modèle principal.] Il surpasse TF-IDF sur nos métriques (section~\ref{sec:eval})
+        et reste interprétable pour une soutenance.
+  \item[Streamlit.] Permet d'obtenir rapidement une interface web propre et une URL publique
+        (Streamlit Community Cloud) à partir d'un dépôt Git.
+  \item[Pas de génération de réponse.] Le système reste un moteur de recherche documentaire :
+        il classe des documents existants, sans inventer de contenu ni extrapoler hors corpus.
+\end{description}
+
+% =====================================================================
+\section{Réalisation}
+% =====================================================================
+
+\subsection{Organisation des fichiers}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.4cm}p{6.6cm}}
+\toprule
+\textbf{Fichier} & \textbf{Fonction} \\
+\midrule
+\texttt{src/collect.py} & Collecte via l'API MediaWiki, filtrages, métadonnées, cache incrémental \\
+\texttt{src/preprocess.py} & Normalisation, stopwords français, stemming léger \\
+\texttt{src/index.py} & Classe \texttt{InvertedIndex}, BM25, TF-IDF, sérialisation \texttt{index.pkl} \\
+\texttt{src/search.py} & Classe \texttt{SearchEngine}, parsing de requêtes, snippets surlignés \\
+\texttt{src/evaluate.py} & Jeu de 30 requêtes, qrels, calcul des métriques \\
+\texttt{app.py} & Interface web Streamlit \\
+\texttt{data/corpus.json} & Corpus de 300 documents \\
+\texttt{data/index.pkl} & Index pré-calculé \\
+\texttt{data/evaluation.json} & Résultats globaux et détail par requête \\
+\texttt{assets/culture\_background.jpg} & Fond culturel (Mosquée de Dioulasso-bâ) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Collecte du corpus (\texttt{src/collect.py})}
+La collecte interroge l'API MediaWiki de Wikipédia en français au moyen de trois stratégies
+complémentaires : recherche plein texte par mots-clés thématiques, énumération de catégories
+et liste de pages graines incontournables (FESPACO, mosquée de Dioulasso-bâ, île de Gorée,
+Tombouctou, ruines de Loropéni, parcs nationaux, etc.). Un \texttt{User-Agent} explicite est
+fourni conformément aux règles de l'API.
+
+Plusieurs difficultés pratiques ont été résolues : l'option \texttt{prop=extracts} plafonne la
+quantité de texte renvoyée par réponse (mécanisme \texttt{excontinue}), ce qui a conduit à
+récupérer \textbf{une page par requête} avec un \textbf{cache incrémental} (\texttt{data/\_wiki\_cache.json}) ;
+un filtrage sur le titre et l'introduction écarte les articles biographiques, films, listes ou
+batailles ; des quotas par pays et par type évitent la domination du seul Burkina Faso. Le résultat
+est un corpus de \textbf{300 documents} couvrant \textbf{11 pays / zones} et \textbf{6 types} de sites.
+
+\subsection{Prétraitement (\texttt{src/preprocess.py})}
+Chaque texte et chaque requête subissent le même enchaînement :
+\begin{enumerate}[label=\arabic*.]
+  \item normalisation Unicode (NFKD) et suppression des accents (\emph{mosquée} $\to$ \emph{mosquee}) ;
+  \item passage en minuscules et tokenisation sur les caractères non alphanumériques
+        (\emph{bobo-dioulasso} $\to$ \emph{bobo}, \emph{dioulasso}) ;
+  \item suppression d'une liste de mots vides français (\emph{le, la, de, les, des, et, est,
+        dans, au, quelles, sont…}) ;
+  \item stemming léger par règles de suffixes (\emph{sites} $\to$ \emph{sit},
+        \emph{touristiques} $\to$ \emph{tourist}, \emph{festivals} $\to$ \emph{festival}).
+\end{enumerate}
+Ainsi la question \emph{« quelles sont les sites touristiques au Burkina Faso ? »} est ramenée
+exactement aux quatre termes \texttt{[sit, tourist, burkina, faso]}, comme la requête\ldots
+\emph{« sites touristiques Burkina Faso »}.
+
+\subsection{Index inversé (\texttt{src/index.py})}
+L'index est une table \texttt{terme $\to$ \{doc\_id : [positions]\}} complétée par les statistiques
+$\mathrm{tf}$, $\mathrm{df}$, $\mathrm{idf}$ et la longueur de chaque document. Le titre est
+indexé deux fois afin de lui accorder un poids supérieur dans le score final. L'index est
+sauvegardé dans \texttt{data/index.pkl} et rechargeable instantanément au démarrage de l'application.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Caractéristique} & \textbf{Valeur} \\
+\midrule
+Documents indexés & 300 \\
+Vocabulaire (termes distincts) & 17\,610 \\
+Tokens indexés & 112\,546 \\
+Nombre total de postings & 73\,543 \\
+Longueur moyenne d'un document & 375,15 tokens \\
+Temps de construction & 1,303~s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Moteur de recherche (\texttt{src/search.py})}
+À l'arrivée d'une requête, le moteur :
+\begin{enumerate}[label=\arabic*.]
+  \item applique le prétraitement et parse les opérateurs : \texttt{AND} (tous les termes requis),
+        \texttt{-terme} ou \texttt{NOT} (exclusion), \texttt{"expression exacte"} (occurrences
+        contiguës dans l'ordre) ;
+  \item ne considère que l'union des listes de postings des termes présents (OR implicite), ce qui
+        évite de balayer les 300 documents ;
+  \item calcule le score BM25 de l'équation~\eqref{eq:bm25}, avec un bonus lorsque tous les termes
+        de la requête sont trouvés et un bonus pour les expressions exactes ;
+  \item applique les filtres \texttt{pays} et \texttt{type}, trie par score décroissant et
+        construit un extrait centré sur la première occurrence, avec surlignage HTML des termes.
+\end{enumerate}
+Le mode TF-IDF est disponible via le même index pour la comparaison.
+
+\subsection{Interface utilisateur (\texttt{app.py})}
+L'interface Streamlit place la \textbf{recherche au premier plan} : une barre de recherche façon
+navigateur, avec icône de recherche et mise à jour automatique des résultats pendant la saisie,
+accompagnée de quatre exemples cliquables et d'un bandeau de statistiques. Les filtres sont
+repliés afin de ne pas encombrer l'écran d'accueil. Aucun emoji n'est utilisé : toutes les
+icônes sont vectorielles (SVG et Material Symbols). Un fond inspiré de la Mosquée de Dioulasso-bâ
+rappelle l'ancrage culturel du projet. Chaque résultat présente un rang, un titre cliquable vers
+la source, des pastilles de métadonnées, un extrait surligné et un bouton \emph{Lire le document}
+qui affiche le texte complet dans l'application. Trois onglets donnent accès à la recherche,
+à l'évaluation et aux informations sur le projet.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/accueil.png}
+  \caption{Écran d'accueil : recherche en premier plan, exemples cliquables et fond culturel.}
+  \label{fig:accueil}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/resultats.png}
+  \caption{Résultats classés pour « quelles sont les sites touristiques au Burkina Faso ? » :
+           titres, métadonnées, scores et extraits surlignés.}
+  \label{fig:resultats}
+\end{figure}
+
+\subsection{Exemple d'exécution détaillé}
+La figure~\ref{fig:resultats} montre la réponse à la question
+\emph{« quelles sont les sites touristiques au Burkina Faso ? »}. Après prétraitement
+(\texttt{sit}, \texttt{tourist}, \texttt{burkina}, \texttt{faso}), les cinq premiers résultats
+BM25 sont :
+
+\begin{center}
+\begin{tabular}{clr}
+\toprule
+\textbf{Rang} & \textbf{Document} & \textbf{Score} \\
+\midrule
+1 & Tourisme au Burkina Faso & 8{,}021 \\
+2 & Salon international du tourisme et de l'hôtellerie de Ouagadougou (SITHO) & 7{,}207 \\
+3 & Festival International des Cascades & 6{,}591 \\
+4 & Cascades de Karfiguéla & 5{,}767 \\
+5 & Boulgou (colline) & 5{,}646 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L'extrait du premier résultat met en évidence les termes recherchés :
+\emph{« Le \textbf{Burkina} \textbf{Faso} compte de nombreux \textbf{sites} \textbf{touristiques}
+notables… »}, et le bouton \emph{Lire le document} donne accès à l'article complet qui énumère
+les sites du pays. Pour obtenir l'ensemble des documents burkinabè, l'utilisateur peut appliquer
+le filtre \texttt{Pays = Burkina Faso} et augmenter le nombre de résultats.
+
+% =====================================================================
+\section{Technologies utilisées}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}p{8.6cm}}
+\toprule
+\textbf{Technologie} & \textbf{Rôle dans le projet} \\
+\midrule
+Python 3 & Langage principal : collecte, prétraitement, index, recherche, évaluation \\
+API MediaWiki & Acquisition des articles de Wikipédia FR (texte + métadonnées) \\
+\texttt{requests} & Requêtes HTTP vers l'API Wikipédia \\
+\texttt{pandas} & Tableaux de statistiques et d'évaluation dans l'interface \\
+Streamlit $\ge 1{,}69$ & Interface web réactive (saisie en direct, filtres, onglets, lecteur) \\
+\texttt{pickle} & Sérialisation et chargement rapide de l'index inversé \\
+SVG / Material Symbols & Icônes vectorielles (sans emoji) \\
+MiKTeX / LaTeX & Rédaction et compilation de ce rapport \\
+Git / GitHub / Streamlit Cloud & Versionnement et déploiement de l'URL publique \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le choix de Python et de bibliothèques standards limite les dépendances à trois paquets
+(\texttt{streamlit}, \texttt{pandas}, \texttt{requests}), ce qui facilite le déploiement Cloud.
+Aucune bibliothèque d'indexation externe (Lucene, Whoosh, Elasticsearch) n'est utilisée :
+l'index inversé et le calcul BM25 sont entièrement écrits dans le module \texttt{src/index.py}.
+
+% =====================================================================
+\section{Évaluation}
+\label{sec:eval}
+% =====================================================================
+
+\subsection{Collection utilisée}
+L'évaluation porte sur la collection complète de \textbf{300 documents}, soit \textbf{204\,408 mots},
+collectés sur Wikipédia FR. La répartition géographique et thématique est la suivante :
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Pays / zone} & \textbf{Docs} \\
+\midrule
+Burkina Faso & 180 \\
+Sénégal & 52 \\
+Mali & 29 \\
+Bénin & 11 \\
+Côte d'Ivoire & 9 \\
+Niger & 7 \\
+Guinée & 4 \\
+Togo & 3 \\
+Ghana & 2 \\
+Afrique de l'Ouest & 2 \\
+Cap-Vert & 1 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Répartition par pays / zone.}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Type de site} & \textbf{Docs} \\
+\midrule
+Festival \& événement & 77 \\
+Patrimoine culturel & 75 \\
+Parc \& nature & 54 \\
+Monument \& site historique & 47 \\
+Musée \& culture & 46 \\
+Ville \& quartier historique & 1 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Répartition par type de site.}
+\end{minipage}
+
+\subsection{Méthodologie}
+Le protocole d'évaluation [11, 14] est entièrement reproductible via
+\texttt{python src/evaluate.py} :
+\begin{itemize}
+  \item \textbf{Jeu de requêtes} : 30 requêtes thématiques représentatives du domaine
+        (monuments, festivals, parcs, patrimoine UNESCO, villes historiques, etc.).
+  \item \textbf{Jugements de pertinence (qrels)} : pour chaque requête, la liste des documents
+        pertinents a été construite manuellement en s'alignant sur les titres \emph{réellement
+        présents} dans le corpus ; une vérification préalable a permis d'éliminer les qrels
+        pointant vers des pages absentes, qui faussaient les scores.
+  \item \textbf{Métriques} : pour une requête $q$ avec $Rel_q$ documents pertinents et une liste
+        classée $R_q$ :
+        \begin{align*}
+          P@k &= \frac{|\{d\in R_q[1..k] : d\in Rel_q\}|}{k}, &
+          R &= \frac{|\{d\in R_q : d\in Rel_q\}|}{|Rel_q|}, \\
+          F_1 &= \frac{2PR}{P+R}, &
+          AP &= \frac{1}{|Rel_q|}\sum_{k=1}^{n} P@k \cdot \mathbb{1}[d_k\in Rel_q], \\
+          \mathrm{nDCG@10} &= \frac{\mathrm{DCG@10}}{\mathrm{IDCG@10}}, \quad
+          \mathrm{DCG@10} &= \sum_{k=1}^{10}\frac{2^{rel_k}-1}{\log_2(k+1)}.
+        \end{align*}
+        La MAP est la moyenne des $AP$ sur les 30 requêtes ; le temps de réponse moyen est
+        également mesuré.
+  \item \textbf{Comparaison} : le même index et le même jeu de requêtes sont utilisés pour
+        BM25 ($k_1=1{,}5$, $b=0{,}75$) et pour la baseline TF-IDF.
+\end{itemize}
+
+\subsection{Résultats globaux}
+\begin{center}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Modèle} & \textbf{P@5} & \textbf{P@10} & \textbf{Rappel} & \textbf{F1} & \textbf{MAP} & \textbf{nDCG@10} & \textbf{Temps} \\
+\midrule
+BM25 (principal) & \textbf{0{,}3267} & \textbf{0{,}1833} & \textbf{0{,}8323} & \textbf{0{,}4454} & \textbf{0{,}6945} & \textbf{0{,}7879} & \textbf{588~ms} \\
+TF-IDF (baseline) & 0{,}3000 & 0{,}1767 & 0{,}8234 & 0{,}4167 & 0{,}6350 & 0{,}7307 & 706~ms \\
+\midrule
+\multicolumn{1}{r}{\emph{Écart BM25 -- TF-IDF}} & +0{,}0267 & +0{,}0066 & +0{,}0089 & +0{,}0287 & +0{,}0595 & +0{,}0572 & $-16{,}7\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+BM25 domine la baseline sur \emph{toutes} les métriques de qualité et est en outre plus rapide
+en moyenne ($588$~ms contre $706$~ms par requête). Les gains les plus nets portent sur la MAP
+($+9{,}4\,\%$ relatif) et le nDCG@10 ($+7{,}8\,\%$ relatif), qui mesurent la qualité de l'ordre
+des résultats pertinents : la saturation de $\mathrm{tf}$ et la normalisation par la longueur
+des documents de BM25 réduisent efficacement le bruit produit par les articles longs.
+
+\subsection{Extrait du détail par requête (BM25)}
+\begin{center}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}ccc}
+\toprule
+\textbf{Requête} & \textbf{P@5} & \textbf{Rappel} & \textbf{nDCG@10} \\
+\midrule
+\endhead
+mosquée bobo-dioulasso & 0{,}20 & 1{,}00 & 1{,}000 \\
+festival cinéma ouagadougou & 0{,}60 & 0{,}80 & 0{,}729 \\
+FESPACO & 0{,}40 & 0{,}667 & 0{,}671 \\
+parc national faune Burkina Faso & 0{,}20 & 0{,}50 & 0{,}503 \\
+patrimoine UNESCO Sénégal Gorée & 0{,}60 & 0{,}75 & 0{,}805 \\
+Tombouctou patrimoine Mali & 0{,}40 & 1{,}00 & 0{,}807 \\
+\bottomrule
+\caption{Sélection de 6 requêtes parmi les 30 (détail complet dans \texttt{data/evaluation.json}).}
+\end{longtable}
+\end{center}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/evaluation.png}
+  \caption{Onglet Évaluation de l'application : comparaison BM25 / TF-IDF et détail par requête.}
+  \label{fig:eval}
+\end{figure}
+
+\subsection{Analyse critique}
+Les valeurs de rappel élevées ($0{,}832$) indiquent que le moteur retrouve la grande majorité
+des documents pertinents dans les dix premiers résultats ; la MAP ($0{,}695$) et le nDCG@10
+($0{,}788$) confirment un bon classement. La précision à 5 plus modeste ($0{,}327$) s'explique
+par la presence de requêtes larges dont les qrels contiennent de nombreux documents pertinents
+(supérieurs à 5) et par l'OR implicite, qui autorise la remontée de documents ne contenant
+qu'un seul terme de la requête. Ces résultats sont valides comme \emph{démonstration de méthode}
+sur notre propre protocole ; ils ne constituent pas une comparaison avec un jeu de référence
+externe (TREC, par exemple).
+
+% =====================================================================
+\section{Limites et perspectives}
+% =====================================================================
+
+\subsection{Limites assumées}
+\begin{itemize}
+  \item \textbf{Qrels construits localement} : les jugements de pertinence ont été définis par
+        nous ; une évaluation avec des annotateurs indépendants renforcerait la validité externe.
+  \item \textbf{Corpus monolingue et partiel} : 300 pages françaises de Wikipédia ne couvrent
+        pas tous les sites locaux du Burkina Faso et ignorent les langues nationales.
+  \item \textbf{Classement thématique automatique imparfait} : quelques articles sont rangés dans
+        une catégorie discutable (par exemple \emph{Tourisme au Burkina Faso} classé parmi les
+        festivals), ce qui affecte légèrement les filtres par type.
+  \item \textbf{Stemming par règles} : plus simple qu'une lemmatisation, il peut produire des
+        radicaux approximatifs.
+  \item \textbf{Nature du système} : recherche documentaire classée, sans réponse synthétisée
+        ni compréhension sémantique profonde des questions.
+  \item \textbf{Performance} : environ $0{,}6$~s par requête en Python pur, adapté à 300
+        documents mais non dimensionné pour un corpus web de grande taille.
+\end{itemize}
+
+\subsection{Perspectives d'amélioration}
+\begin{itemize}
+  \item Remplacer le stemming léger par une lemmatisation (spaCy / Snowball) et enrichir la
+        normalisation des variantes orthographiques.
+  \item Ajouter une expansion de requêtes par synonymes et une pondération des champs
+        (titre, introduction, corps, métadonnées).
+  \item Élargir la collecte par crawling orienté vers des sites touristiques officiels et
+        intégrer des contenus en langues nationales.
+  \item Réaliser une évaluation avec une double annotation humaine et plusieurs jeux de requêtes
+        (informationnelles, navigationales, transactionnelles).
+  \item Déployer l'application sur une URL publique (Streamlit Community Cloud) et mesurer le
+        temps de réponse côté utilisateur.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+
+CultureTourisme IR est un moteur de recherche d'information complet, conçu et réalisé de bout
+en bout sur un thème culturel ancré au Burkina Faso et en Afrique de l'Ouest. À partir d'un corpus
+réel de 300 documents Wikipédia, le projet implémente le prétraitement français, un index inversé
+maison, le modèle BM25 et une baseline TF-IDF, une interface web réactive sans emoji avec lecture
+intégrale des documents, ainsi qu'un protocole d'évaluation sur 30 requêtes. Les résultats
+expérimentaux (MAP $0{,}6945$, nDCG@10 $0{,}7879$, rappel $0{,}8323$) confirment la supériorité
+de BM25 sur TF-IDF sur l'ensemble des métriques et valident la cohérence de l'architecture
+retenue. Le projet satisfait ainsi aux exigences techniques du cours et fournit une base solide
+pour les extensions envisagées.
+
+% =====================================================================
+\section*{Références bibliographiques}
+\addcontentsline{toc}{section}{Références bibliographiques}
+% =====================================================================
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.4cm]\footnotesize
+  \item Wikipédia, \emph{Liste de moteurs de recherche}.
+        \url{https://fr.wikipedia.org/wiki/Liste_de_moteurs_de_recherche}
+  \item Wikipédia, \emph{Moteur de recherche}.
+        \url{https://fr.wikipedia.org/wiki/Moteur_de_recherche}
+  \item M. S. Diallo, B. Djomo et O. Sall, \emph{Conception d'un moteur de recherche dédié à
+        l'environnement autour du bassin du Congo : méthodes et outils pour l'optimisation de la
+        pertinence}, 2017. DOI : \texttt{10.13140/RG.2.2.21041.63847}
+  \item C. Franklin, \emph{How Internet Search Engines Work}.
+        \url{https://computer.howstuffworks.com/internet/basics/search-engine5.htm}
+  \item M. Mickaël et T. Nadia, \emph{Les moteurs de recherche}, 2007.
+  \item S. Brin et L. Page, \emph{The Anatomy of a Large-Scale Hypertextual Web Search Engine},
+        1998. \url{http://infolab.stanford.edu/~backrub/google.html}
+  \item B. Sabiha et K. Hamza, \emph{Amélioration de la précision et du temps de réponse d'un
+        moteur de recherche de texte}, 2012.
+  \item D. G. Clement, \emph{Collecte orientée sur le Web pour la recherche d'information
+        spécialisée}, août 2013.
+  \item C. Castillo, \emph{Effective Web Crawling}, 2004.
+  \item G. Salton et M. J. McGill, \emph{Introduction to Modern Information Retrieval},
+        McGraw-Hill, 1983.
+  \item C. D. Manning, P. Raghavan et H. Schütze, \emph{Introduction to Information Retrieval},
+        Cambridge University Press, 2008.
+  \item S. E. Robertson et H. Zaragoza, \emph{The Probabilistic Relevance Framework: BM25 and
+        Beyond}, Foundations and Trends in Information Retrieval, 3(4), 2009.
+  \item J. Kärkkäinen et M. Järvelin, \emph{Scoring of Web pages and the nDCG measure},
+        dans \emph{ACM SIGIR}, 2002 (Järvelin et Kekäläinen, \emph{IR evaluation methods for
+        retrieving highly relevant documents}, ACM SIGIR 2002).
+  \item UJKZ, \emph{Devoir : Sujet du projet de conception / réalisation d'un moteur de recherche
+        d'information}, Master SIR M1S1, Décembre 2026 (Dr K. K. Kaboré).
+  \item Wikimedia Commons, \emph{Mosquée de Dioulasso-bâ}, photographie de EKokou,
+        licence CC BY-SA 4.0 (image de fond de l'application).
+\end{enumerate}
+
+\newpage
+\section*{Annexe A -- Guide de prise en main}
+\addcontentsline{toc}{section}{Annexe A -- Guide de prise en main}
+
+\subsection*{Lancement local}
+\begin{verbatim}
+pip install -r requirements.txt
+streamlit run app.py
+\end{verbatim}
+L'application est alors accessible à \texttt{http://localhost:8501}.
+
+\subsection*{Reconstruction complète du corpus et de l'index}
+\begin{verbatim}
+python src/collect.py --max-docs 300
+python -m src.index
+python src/evaluate.py
+\end{verbatim}
+
+\subsection*{Requêtes de démonstration}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}p{6.0cm}}
+\toprule
+\textbf{Requête} & \textbf{Comportement attendu} \\
+\midrule
+\texttt{mosquée bobo-dioulasso} & \emph{Mosquée de Dioulasso-bâ} en 1er \\
+\texttt{festival cinéma Ouagadougou FESPACO} & Classement des éditions du FESPACO \\
+\texttt{quelles sont les sites touristiques au Burkina Faso ?} & Top 10 des documents sur le tourisme burkinabè \\
+\texttt{festival AND cinéma} & Tous les résultats contiennent les deux termes \\
+\texttt{parc national -Burkina} & Parcs hors Burkina Faso \\
+\texttt{"grande mosquée"} & Expression exacte \\
+\texttt{congé de maternité} & Aucun résultat (hors domaine) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Annexe B -- Fichiers livrés}
+\addcontentsline{toc}{section}{Annexe B -- Fichiers livrés}
+\begin{itemize}
+  \item \texttt{rapport.tex} et \texttt{rapport.pdf} : le présent rapport ;
+  \item \texttt{app.py}, \texttt{src/*.py} : code source du moteur et de l'interface ;
+  \item \texttt{data/corpus.json}, \texttt{data/index.pkl}, \texttt{data/evaluation.json} :
+        corpus, index et résultats d'évaluation ;
+  \item \texttt{assets/culture\_background.jpg}, \texttt{figures/*.png} : illustration et captures ;
+  \item \texttt{README.md}, \texttt{requirements.txt} : documentation et dépendances ;
+  \item \textbf{URL publique du moteur} : à communiquer après déploiement sur Streamlit Cloud.
+\end{itemize}
+
+\end{document}
