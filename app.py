@@ -94,11 +94,45 @@ def inject_css() -> None:
         /* --- Base + image de fond culturelle --- */
         .stApp {{ {bg_css}
                  background-size: cover; background-position: center top;
-                 background-attachment: fixed; color: #1c2b27;
+                 background-attachment: fixed; color: #1c2b27 !important;
+                 color-scheme: light !important;
                  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }}
+        /* Sécurité : le thème clair est impose meme si le navigateur est en mode sombre */
+        .stApp * {{ color-scheme: light !important; }}
+        [data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stSidebar"],
+        [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
+        [data-testid="stExpander"], [data-testid="stExpanderDetails"],
+        [data-testid="stRadio"], [data-testid="stSlider"], [data-testid="stMetric"],
+        [data-testid="stDataFrame"], [data-testid="stVerticalBlockBorderWrapper"] {{
+            color: #1c2b27 !important;
+        }}
+        [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {{
+            background-color: transparent !important;
+        }}
+        [data-testid="stExpanderDetails"], [data-testid="stAlert"], [data-testid="stInfo"],
+        [data-testid="stWarning"], [data-testid="stSuccess"] {{
+            background-color: rgba(234, 242, 237, .96) !important;
+            color: #1c2b27 !important;
+            border: 1px solid #d9e4dd !important;
+        }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] button {{
+            color: #1c2b27 !important;
+        }}
+        [data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="popover"],
+        [data-baseweb="menu"], [role="listbox"], [role="option"], [role="menu"],
+        [data-testid="stTooltipContent"], [data-testid="stMainMenuPopover"],
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        input, select, textarea {{
+            background-color: #ffffff !important; color: #1c2b27 !important;
+            border-color: #b9cec2 !important;
+        }}
+        [data-testid="stTextInput"] input {{ background: rgba(255, 255, 255, .97) !important; }}
+        a, a:visited {{ color: #14493a; }}
+        hr {{ border-color: #d9e4dd !important; }}
+        ::selection {{ background: #cfe6d8; color: #123d31; }}
         .block-container {{ padding-top: 1.1rem; padding-bottom: 3rem; max-width: 1060px; }}
         #MainMenu, footer, [data-testid="stDeployButton"] {{ visibility: hidden; }}
-        [data-testid="stHeader"] {{ background: transparent; }}
+        [data-testid="stHeader"] {{ background: transparent !important; }}
 
         /* --- Navigation --- */
         .stTabs [data-baseweb="tab-list"] {{

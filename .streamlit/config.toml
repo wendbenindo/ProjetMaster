@@ -1,0 +1,12 @@
+[theme]
+# Thème clair imposé : évite que Streamlit bascule automatiquement en mode sombre
+# lorsque le navigateur du visiteur utilise prefers-color-scheme: dark.
+base = "light"
+primaryColor = "#14493A"
+backgroundColor = "#F4F6F4"
+secondaryBackgroundColor = "#EAF2ED"
+textColor = "#1C2B27"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
