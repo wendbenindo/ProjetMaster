@@ -4,6 +4,10 @@ Moteur de recherche d'information vertical sur les **sites touristiques et le pa
 
 Projet réalisé dans le cadre du cours *Recherche d'Information (IR)* — Master SIR M1S1, UJKZ (2026) — Dr Kiswendsida Kisito Kaboré.
 
+**Moteur en ligne :** https://projetmaster-pzat377zbtn2aymxbabwdg.streamlit.app/  
+**Dépôt source :** https://github.com/wendbenindo/ProjetMaster  
+**Rapport :** [`docs/rapport.pdf`](docs/rapport.pdf) (source LaTeX : `docs/rapport.tex`)
+
 ## Fonctionnalités
 - Collecte d'un corpus thématique (Wikipédia FR) via l'API MediaWiki
 - Prétraitement français : normalisation, stopwords, stemming léger

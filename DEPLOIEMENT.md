@@ -3,6 +3,10 @@
 Objectif : obtenir une **URL publique fonctionnelle** à envoyer au professeur avec `docs/rapport.pdf`.
 Aucun compte payant n'est nécessaire : **GitHub (gratuit) + Streamlit Community Cloud (gratuit)**.
 
+> **Déploiement effectué :**
+> - Dépôt : https://github.com/wendbenindo/ProjetMaster
+> - Application : https://projetmaster-pzat377zbtn2aymxbabwdg.streamlit.app/
+
 ---
 
 ## Étape 0 : Vérifier le dossier à publier

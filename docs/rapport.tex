@@ -62,7 +62,8 @@ baseline TF-IDF. Une interface web Streamlit offre la recherche en temps quasi r
 géographiques et typologiques, des extraits surlignés et la lecture intégrale des documents.
 L'évaluation sur 30 requêtes et des jugements de pertinence manuels donne, pour BM25, une
 MAP de $0{,}6945$ et un nDCG@10 de $0{,}7879$, contre respectivement $0{,}6350$ et $0{,}7307$
-pour TF-IDF, confirmant la pertinence du modèle retenu.
+pour TF-IDF, confirmant la pertinence du modèle retenu. Le moteur est accessible en ligne \`{a} l'adresse
+\url{https://projetmaster-pzat377zbtn2aymxbabwdg.streamlit.app/}.
 \end{abstract}
 
 \tableofcontents
@@ -622,8 +623,9 @@ maison, le modèle BM25 et une baseline TF-IDF, une interface web réactive sans
 intégrale des documents, ainsi qu'un protocole d'évaluation sur 30 requêtes. Les résultats
 expérimentaux (MAP $0{,}6945$, nDCG@10 $0{,}7879$, rappel $0{,}8323$) confirment la supériorité
 de BM25 sur TF-IDF sur l'ensemble des métriques et valident la cohérence de l'architecture
-retenue. Le projet satisfait ainsi aux exigences techniques du cours et fournit une base solide
-pour les extensions envisagées.
+retenue. Le moteur est déployé et accessible publiquement \`{a} l'URL
+\url{https://projetmaster-pzat377zbtn2aymxbabwdg.streamlit.app/}. Le projet satisfait ainsi aux
+exigences techniques du cours et fournit une base solide pour les extensions envisagées.
 
 % =====================================================================
 \section*{Références bibliographiques}
@@ -707,7 +709,9 @@ python src/evaluate.py
         corpus, index et résultats d'évaluation ;
   \item \texttt{assets/culture\_background.jpg}, \texttt{figures/*.png} : illustration et captures ;
   \item \texttt{README.md}, \texttt{requirements.txt} : documentation et dépendances ;
-  \item \textbf{URL publique du moteur} : à communiquer après déploiement sur Streamlit Cloud.
+  \item \textbf{URL publique du moteur} :
+        \url{https://projetmaster-pzat377zbtn2aymxbabwdg.streamlit.app/} (Streamlit Cloud,
+        déployé depuis \url{https://github.com/wendbenindo/ProjetMaster}).
 \end{itemize}
 
 \end{document}
